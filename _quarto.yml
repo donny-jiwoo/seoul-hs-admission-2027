@@ -1,0 +1,47 @@
+project:
+  type: book
+  output-dir: _site
+  resources:
+    - files/*.hwpx
+
+lang: ko
+
+book:
+  title: "2027학년도 서울특별시 고등학교 입학전형 기본계획(변경)"
+  page-navigation: true
+  search: true
+  chapters:
+    - index.qmd
+    - part: "본문"
+      chapters:
+        - 01-overview.qmd
+        - 02-early.qmd
+        - 03-late.qmd
+        - 04-special.qmd
+        - 05-admin.qmd
+    - part: "붙임"
+      chapters:
+        - a01.qmd
+        - a02.qmd
+        - a03.qmd
+        - a04.qmd
+        - a05.qmd
+        - a06.qmd
+        - a07.qmd
+        - a08.qmd
+        - a09.qmd
+        - a10.qmd
+        - a11.qmd
+  page-footer: "비공식 정리본입니다. 내용이 다르면 서울특별시교육청 공고 원문이 우선합니다."
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    number-sections: false
+    toc: true
+    toc-depth: 3
+    toc-title: "이 장의 목차"
+    html-math-method: mathml
+    filters:
+      - tools/indent.lua

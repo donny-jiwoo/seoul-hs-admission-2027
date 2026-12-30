@@ -1,0 +1,18 @@
+body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.7; }
+main h2 { margin-top: 2.4rem; }
+main h3 { font-size: 1.15rem; margin-top: 1.6rem; }
+main p { margin-bottom: .45rem; }
+.lv1 { margin-left: 1rem; } .lv2 { margin-left: 2rem; } .lv3 { margin-left: 3rem; } .lv4 { margin-left: 3.6rem; }
+.note { color: #55606b; font-size: .94em; }
+.box, .form { border: 1px solid #c9d3dd; border-radius: 6px; background: #f6f8fa; padding: .8rem 1rem .4rem; margin: 1rem 0; }
+.box .box, .form .box { background: #fff; }
+.records { margin: 1rem 0; }
+.records > p { margin: 0; padding: .7rem 0 .15rem; border-top: 1px solid #d5dde5; }
+.records > ul { margin-bottom: .7rem; }
+.records ul { padding-left: 1.3rem; }
+.steps { margin: 1rem 0; }
+.tbl { overflow-x: auto; margin: 1rem 0; }
+.tbl table { font-size: .94em; }
+.wide table { font-size: .8em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wide th:first-child, .wide td:first-child { position: sticky; left: 0; background: #eef2f6; font-weight: 600; }
+@media (max-width: 576px) { .lv1 { margin-left: .5rem; } .lv2 { margin-left: 1rem; } .lv3 { margin-left: 1.5rem; } .lv4 { margin-left: 1.8rem; } }
