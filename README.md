@@ -16,5 +16,7 @@
 | `index.qmd` | 첫 화면 |
 | `01`~`05` | 본문 Ⅰ~Ⅴ |
 | `a01`~`a11` | 붙임 1~11 |
+| `styles.css`, `reader.html` | 디자인과 읽기 도구 막대(글자 크기, 글꼴, 배경) |
+| `fonts/` | 글꼴(Pretendard, Noto Serif KR, SIL Open Font License) |
 | `files/` | 공고 원문(hwpx) |
 | `tools/convert.py` | hwpx를 qmd로 바꾸는 변환기. 다시 실행하면 본문·붙임 파일을 새로 씁니다. |

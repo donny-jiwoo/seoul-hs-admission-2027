@@ -22,7 +22,10 @@ local function walk(blocks, prev)
     elseif b.t == "Para" and not (#b.content == 1 and b.content[1].t == "Math") then
       local lv, nxt, note = level(pandoc.utils.stringify(b), prev)
       prev = nxt
-      out:insert(pandoc.Div({b}, pandoc.Attr("", {"lv" .. lv, note and "note" or "txt"})))
+      local s = pandoc.utils.stringify(b)
+      local cls = {"lv" .. lv, note and "note" or "txt"}
+      if ga[s:sub(1, 3)] and s:sub(4, 5):match("^[.)] $") or s:match("^%(?%d+%)%s") or s:match("^[-*]+ ") or (s:match("^❍") or s:match("^※") or s:match("^•") or s:match("^◦") or s:match("^￭") or s:match("^▸")) then cls[#cls + 1] = "hang" end
+      out:insert(pandoc.Div({b}, pandoc.Attr("", cls)))
     elseif b.t == "Div" and (b.classes:includes("box") or b.classes:includes("form")) then
       b.content = walk(b.content, 0); out:insert(b)
     else out:insert(b) end

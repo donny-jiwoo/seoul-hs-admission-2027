@@ -1,0 +1,48 @@
+<script>
+/* 읽기 도구 막대: 목차 숨기기, 글자 크기, 글꼴, 줄 간격, 배경색, 이전/다음 */
+(function(){
+  var d=document.documentElement, main=document.getElementById('quarto-document-content'); if(!main) return;
+  var size=Math.round(parseFloat(d.style.getPropertyValue('--fs')||1)*100);
+  function save(){try{localStorage.setItem('reader',JSON.stringify({size:size,bg:d.dataset.bg,face:d.dataset.face,gap:d.dataset.gap,side:d.dataset.side}))}catch(e){}}
+  function seg(name,label,opts){return '<div class="rd-row" role="group" aria-label="'+label+'"><span>'+label+'</span><div class="rd-seg">'+opts.map(function(o){return '<button type="button" data-set="'+name+'" data-val="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div></div>'}
+  var bar=document.createElement('div'); bar.className='rd-bar';
+  bar.innerHTML='<button type="button" class="rd-side" data-act="side">☰ 목차</button>'+
+    '<div class="rd-size" role="group" aria-label="글자 크기"><button type="button" data-act="minus" aria-label="글자 작게">가−</button><button type="button" data-act="reset" class="rd-pct" aria-label="글자 크기 처음으로"></button><button type="button" data-act="plus" aria-label="글자 크게">가＋</button></div>'+
+    '<button type="button" data-act="panel" aria-expanded="false" aria-controls="rd-panel">보기 설정</button><span class="rd-nav"></span>'+
+    '<div class="rd-panel" id="rd-panel" hidden>'+
+    seg('face','글꼴',[['sans','고딕'],['serif','명조']])+
+    seg('gap','줄 간격',[['normal','보통'],['wide','넓게']])+
+    seg('bg','배경',[['white','흰색'],['sepia','미색'],['night','어둡게']])+'</div>';
+  main.insertBefore(bar,main.firstChild);
+  var nav=bar.querySelector('.rd-nav');
+  function links(){[['.nav-page-previous a','‹ 이전'],['.nav-page-next a','다음 ›']].forEach(function(x){
+    var a=document.querySelector(x[0]); if(!a) return;
+    var b=document.createElement('a'); b.href=a.getAttribute('href'); b.textContent=x[1]; b.title=a.textContent.trim(); nav.appendChild(b);});}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',links); else links();
+  var panel=bar.querySelector('.rd-panel'), pb=bar.querySelector('[data-act=panel]');
+  function open(v){panel.hidden=!v; pb.setAttribute('aria-expanded',v)}
+  function draw(){
+    d.style.setProperty('--fs',size/100);
+    bar.querySelector('.rd-pct').textContent=size+'%';
+    bar.querySelector('[data-act=minus]').disabled=size<=80;
+    bar.querySelector('[data-act=plus]').disabled=size>=180;
+    bar.querySelector('[data-act=side]').setAttribute('aria-pressed',d.dataset.side==='on');
+    bar.querySelectorAll('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',d.dataset[b.dataset.set]===b.dataset.val)});
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.set) d.dataset[b.dataset.set]=b.dataset.val;
+    else switch(b.dataset.act){
+      case 'minus': size=Math.max(80,size-10); break;
+      case 'plus': size=Math.min(180,size+10); break;
+      case 'reset': size=100; break;
+      case 'side': d.dataset.side=d.dataset.side==='on'?'off':'on'; break;
+      case 'panel': open(panel.hidden); return;
+    }
+    draw(); save();
+  });
+  document.addEventListener('click',function(e){if(!bar.contains(e.target)) open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){open(false);pb.focus()}});
+  draw();
+})();
+</script>

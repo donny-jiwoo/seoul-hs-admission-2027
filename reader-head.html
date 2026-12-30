@@ -1,0 +1,9 @@
+<script>
+/* 저장된 보기 설정을 화면이 그려지기 전에 적용 */
+(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('reader')||'{}')}catch(e){}
+d.dataset.bg=['white','sepia','night'].indexOf(s.bg)>=0?s.bg:'white';
+d.dataset.face=s.face==='serif'?'serif':'sans';
+d.dataset.gap=s.gap==='wide'?'wide':'normal';
+d.dataset.side=s.side==='off'?'off':'on';
+var z=+s.size;d.style.setProperty('--fs',z>=80&&z<=180?z/100:1);})();
+</script>
